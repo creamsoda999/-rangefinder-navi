@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ゴルフ用ドライバー 診断＆全20機種比較ナビ</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --accent-dark: #b0804f;
+      --bg: #f4f7f5;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --badge-bg: #e8f3ee;
+      --badge-text: #1b4332;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8e4;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      width: 20%;
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .q-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary-light);
+      background: #f0f7f3;
+    }
+
+    .option-btn::after {
+      content: "›";
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); color: #1f2937; }
+    .btn-accent:hover { background: var(--accent-dark); color: #fff; }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-type {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      font-size: 0.94rem;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    .spec-box {
+      background: #f8faf9;
+      border: 1px solid #dce6e0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .spec-box h3 { font-size: 0.92rem; color: var(--primary); margin-bottom: 8px; }
+    .spec-box ul { padding-left: 18px; color: #374151; }
+    .spec-box li { margin-bottom: 4px; }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-group { margin-bottom: 14px; }
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--primary-light); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+      border-color: #c7d9ce;
+    }
+
+    .p-brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .p-name { font-size: 1.02rem; font-weight: 800; margin: 2px 0 8px; color: var(--text); }
+    .p-price { font-size: 0.88rem; font-weight: 700; color: #b45309; margin-bottom: 10px; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    .p-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      z-index: 1000;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: #e5e7eb; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+    .spec-table th, .spec-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .spec-table th { width: 36%; color: var(--text-muted); font-weight: 600; background: #f9fafb; }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pc-box { padding: 12px; border-radius: 10px; font-size: 0.84rem; }
+    .pc-box.pros { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .pc-box.cons { background: var(--danger-bg); border: 1px solid #fecaca; }
+    .pc-box h4 { font-size: 0.84rem; margin-bottom: 6px; }
+    .pc-box ul { padding-left: 16px; }
+
+    .used-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+      color: #78350f;
+    }
+
+    .shop-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); text-align: center; }
+    .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shop-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .shop-btn:hover { opacity: 0.88; }
+    .btn-amazon { background: #ff9900; color: #111827; }
+    .btn-rakuten { background: #bf0000; }
+    .btn-yahoo { background: #ff0033; }
+    .btn-gdo { background: #005bac; }
+
+    .note-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    .count-info { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2000;
+    }
+
+    .copy-toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏌️ ゴルフ用ドライバー 診断＆比較ナビ</h1>
+    <p>5問の診断と人気20機種のスペック比較で、スライス対策・飛距離アップに最適な1本が見つかります</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz', this)">📝 5問で最適ドライバー診断</button>
+      <button class="tab-btn" onclick="switchTab('catalog', this)">📋 収録モデル一覧（20機種）</button>
+    </div>
+
+    <div id="panel-quiz" class="panel active">
+      <div class="card" id="quiz-card">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="q-step-text">質問 1 / 5</span>
+            <span id="q-progress-pct">20%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div id="quiz-body"></div>
+        <div class="nav-btns">
+          <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" style="visibility: hidden;">← 前に戻る</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">最初からやり直す</button>
+        </div>
+      </div>
+
+      <div class="card" id="result-card" style="display: none;"></div>
+    </div>
+
+    <div id="panel-catalog" class="panel">
+      <div class="card">
+        <div class="filter-group">
+          <span class="filter-label">メーカーで絞り込む</span>
+          <div class="filter-chips" id="brand-filters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">特徴・悩みで絞り込む</span>
+          <div class="filter-chips" id="feature-filters">
+            <button class="chip active" onclick="setFeatureFilter('all', this)">すべて</button>
+            <button class="chip" onclick="setFeatureFilter('draw', this)">つかまり重視（スライス対策）</button>
+            <button class="chip" onclick="setFeatureFilter('forgiving', this)">高慣性モーメント（直進性）</button>
+            <button class="chip" onclick="setFeatureFilter('lowspin', this)">低スピン（強弾道）</button>
+            <button class="chip" onclick="setFeatureFilter('value', this)">高コスパ・型落ち名器</button>
+          </div>
+        </div>
+        <div class="count-info" id="catalog-count"></div>
+        <div class="product-grid" id="catalog-grid"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <div class="section-subtitle" style="margin-top: 0;">🔗 あわせて使える診断ツール</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;">
+        <a href="index.html" style="display: block; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: #1f2937; background: #f8faf9;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #2d6a4f; margin-bottom: 4px;">ツール 1｜距離計</div>
+          <div style="font-size: 0.92rem; font-weight: 700;">⛳ ゴルフ用レーザー距離計 診断＆全20機種比較ナビ</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="note-footer">
+      運営：ゴルフギア診断＆比較ラボ<br />
+      ※掲載のスペック・参考価格帯は一般的な目安です。ご購入前に各ショップ・メーカー公式サイトで最新情報をご確認ください。<br />
+      ※当ページの各ショップボタンはアフィリエイト広告を利用できるリンク構造になっています。
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="product-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copy-toast">診断結果をコピーしました！</div>
+
+  <script>
+    // 1. アフィリエイトリンク一括管理エリア
+    const AFFILIATE_LINKS = {
+      ping_g430_max10k: { amazon: "https://example.com/amazon/g430max10k", rakuten: "https://example.com/rakuten/g430max10k", yahoo: "https://example.com/yahoo/g430max10k", gdo: "https://example.com/gdo/g430max10k" },
+      ping_g430_sft:    { amazon: "https://example.com/amazon/g430sft",    rakuten: "https://example.com/rakuten/g430sft",    yahoo: "https://example.com/yahoo/g430sft",    gdo: "https://example.com/gdo/g430sft" },
+      ping_g430_lst:    { amazon: "https://example.com/amazon/g430lst",    rakuten: "https://example.com/rakuten/g430lst",    yahoo: "https://example.com/yahoo/g430lst",    gdo: "https://example.com/gdo/g430lst" },
+      tm_qi10_max:      { amazon: "https://example.com/amazon/qi10max",    rakuten: "https://example.com/rakuten/qi10max",    yahoo: "https://example.com/yahoo/qi10max",    gdo: "https://example.com/gdo/qi10max" },
+      tm_qi10_std:      { amazon: "https://example.com/amazon/qi10std",    rakuten: "https://example.com/rakuten/qi10std",    yahoo: "https://example.com/yahoo/qi10std",    gdo: "https://example.com/gdo/qi10std" },
+      tm_qi10_ls:       { amazon: "https://example.com/amazon/qi10ls",     rakuten: "https://example.com/rakuten/qi10ls",     yahoo: "https://example.com/yahoo/qi10ls",     gdo: "https://example.com/gdo/qi10ls" },
+      cw_ai_smoke_max:  { amazon: "https://example.com/amazon/aismokemax", rakuten: "https://example.com/rakuten/aismokemax", yahoo: "https://example.com/yahoo/aismokemax", gdo: "https://example.com/gdo/aismokemax" },
+      cw_ai_smoke_maxd: { amazon: "https://example.com/amazon/aismokemaxd",rakuten: "https://example.com/rakuten/aismokemaxd",yahoo: "https://example.com/yahoo/aismokemaxd",gdo: "https://example.com/gdo/aismokemaxd" },
+      cw_ai_smoke_td:   { amazon: "https://example.com/amazon/aismoketd",  rakuten: "https://example.com/rakuten/aismoketd",  yahoo: "https://example.com/yahoo/aismoketd",  gdo: "https://example.com/gdo/aismoketd" },
+      ti_gt2:           { amazon: "https://example.com/amazon/gt2",        rakuten: "https://example.com/rakuten/gt2",        yahoo: "https://example.com/yahoo/gt2",        gdo: "https://example.com/gdo/gt2" },
+      ti_gt3:           { amazon: "https://example.com/amazon/gt3",        rakuten: "https://example.com/rakuten/gt3",        yahoo: "https://example.com/yahoo/gt3",        gdo: "https://example.com/gdo/gt3" },
+      dx_xxio13:        { amazon: "https://example.com/amazon/xxio13",     rakuten: "https://example.com/rakuten/xxio13",     yahoo: "https://example.com/yahoo/xxio13",     gdo: "https://example.com/gdo/xxio13" },
+      sr_zxi_max:       { amazon: "https://example.com/amazon/zximax",     rakuten: "https://example.com/rakuten/zximax",     yahoo: "https://example.com/yahoo/zximax",     gdo: "https://example.com/gdo/zximax" },
+      sr_zxi_ls:        { amazon: "https://example.com/amazon/zxils",      rakuten: "https://example.com/rakuten/zxils",      yahoo: "https://example.com/yahoo/zxils",      gdo: "https://example.com/gdo/zxils" },
+      bs_b2ht:          { amazon: "https://example.com/amazon/b2ht",       rakuten: "https://example.com/rakuten/b2ht",       yahoo: "https://example.com/yahoo/b2ht",       gdo: "https://example.com/gdo/b2ht" },
+      ym_vd_m:          { amazon: "https://example.com/amazon/vdm",        rakuten: "https://example.com/rakuten/vdm",        yahoo: "https://example.com/yahoo/vdm",        gdo: "https://example.com/gdo/vdm" },
+      mz_stmax:         { amazon: "https://example.com/amazon/stmax",      rakuten: "https://example.com/rakuten/stmax",      yahoo: "https://example.com/yahoo/stmax",      gdo: "https://example.com/gdo/stmax" },
+      pg_g425_max:      { amazon: "https://example.com/amazon/g425max",    rakuten: "https://example.com/rakuten/g425max",    yahoo: "https://example.com/yahoo/g425max",    gdo: "https://example.com/gdo/g425max" },
+      tm_stealth2:      { amazon: "https://example.com/amazon/stealth2",   rakuten: "https://example.com/rakuten/stealth2",   yahoo: "https://example.com/yahoo/stealth2",   gdo: "https://example.com/gdo/stealth2" },
+      cw_paradym:       { amazon: "https://example.com/amazon/paradym",    rakuten: "https://example.com/rakuten/paradym",    yahoo: "https://example.com/yahoo/paradym",    gdo: "https://example.com/gdo/paradym" }
+    };
+
+    // 2. 全20モデル データベース
+    const PRODUCTS = [
+      {
+        id: "ping_g430_max10k", brand: "PING", name: "G430 MAX 10K", type: "forgiving",
+        priceRange: "約6〜8万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S / X",
+        draw: false, forgiving: true, lowspin: false, value: false,
+        summary: "慣性モーメント10,000超の圧倒的な直進性。ミスヒットでも左右に曲がりにくい名機。",
+        pros: ["オフセンターヒットに極めて強い", "構えたときの安心感が大きい", "高い安定感でフェアウェイキープ率アップ"],
+        cons: ["つかまりが強烈なタイプではない", "ヘッドが大きめに感じる人もいる"],
+        usedTip: "人気が非常に高く中古相場も安定。純正ALTA J CBやTOUR 2.0 CHROMEなどシャフト選びが重要です。"
+      },
+      {
+        id: "ping_g430_sft", brand: "PING", name: "G430 SFT", type: "draw",
+        priceRange: "約5〜7万円台", loft: "10.5°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, value: false,
+        summary: "ヒール寄りのウェイト設計で自然につかまる、スライサー救済の定番モデル。",
+        pros: ["右へのミスを大幅に軽減できる", "弾道が上がりやすくキャリーが出やすい", "PINGらしい直進性の高さ"],
+        cons: ["フッカーには左へのミスが出やすい", "ロフト展開が10.5°中心"],
+        usedTip: "スライスに悩むなら中古のG425 SFTと価格・状態を比較するのもおすすめです。"
+      },
+      {
+        id: "ping_g430_lst", brand: "PING", name: "G430 LST", type: "lowspin",
+        priceRange: "約6〜8万円台", loft: "9° / 10.5°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, value: false,
+        summary: "スピン量を抑えて強い弾道で飛ばす、ハードヒッター・中上級者向けモデル。",
+        pros: ["吹き上がりを抑えてランが出やすい", "440ccのやや小ぶりで操作しやすい", "左のミスを怖がらず振れる"],
+        cons: ["ヘッドスピードが遅めだと球がドロップしやすい", "ミスヒット時の寛容性はMAXより劣る"],
+        usedTip: "HS44m/s以上の方に向きやすいモデルです。カスタムシャフト装着の中古品も豊富です。"
+      },
+      {
+        id: "tm_qi10_max", brand: "TaylorMade", name: "Qi10 MAX", type: "forgiving",
+        priceRange: "約5〜7万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, value: false,
+        summary: "シリーズ最大の慣性モーメントを実現した「とにかく曲げない」安心の1本。",
+        pros: ["フェースのどこに当たっても飛距離ロスが少ない", "球が上がりやすくやさしい", "構えた際の投影面積が大きく安心感あり"],
+        cons: ["強弾道・操作性重視のゴルファーにはやや単調", "打音はやや独特な場合がある"],
+        usedTip: "純正Diamana TM50との相性が良く、初めての一流メーカー機にも向いています。"
+      },
+      {
+        id: "tm_qi10_std", brand: "TaylorMade", name: "Qi10（スタンダード）", type: "balance",
+        priceRange: "約5〜7万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: false,
+        summary: "飛距離・やさしさ・操作性のバランスが絶妙なオールラウンドモデル。",
+        pros: ["構えやすいオーソドックスな顔つき", "適度なスピンで幅広い層に合う", "中古・新品ともに流通量が多い"],
+        cons: ["極端なスライス補正機能はない", "ヘッドスピードが速すぎる場合はLS推奨"],
+        usedTip: "幅広いゴルファーに合うため、まずはこれを基準に試打・比較するのが王道です。"
+      },
+      {
+        id: "tm_qi10_ls", brand: "TaylorMade", name: "Qi10 LS", type: "lowspin",
+        priceRange: "約6〜8万円台", loft: "8° / 9° / 10.5°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, value: false,
+        summary: "圧倒的な低スピン性能で叩いて飛ばせるツアー系フラッグシップ。",
+        pros: ["初速性能が非常に高く一発の飛びが魅力", "前方のスライディングウェイトで弾道調整可能", "引き締まったアスリート顔"],
+        cons: ["スイートスポットはややシビア", "上がりにくさを感じる人もいる"],
+        usedTip: "ロースピンで飛距離を伸ばしたいパワーヒッター向けです。"
+      },
+      {
+        id: "cw_ai_smoke_max", brand: "Callaway", name: "PARADYM Ai SMOKE MAX", type: "balance",
+        priceRange: "約4〜6万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "AIスマートフェースが打点ブレを自動補正。コスパも良くなってきた人気モデル。",
+        pros: ["打点が上下左右にズレても弾道が安定しやすい", "構えやすくクセが少ない", "型落ち相場になりつつあり狙い目"],
+        cons: ["強いドローバイアスは控えめ", "純正シャフトがやや軟らかめに感じる場合あり"],
+        usedTip: "中古・マークダウン新品ともにコストパフォーマンスが非常に優秀です。"
+      },
+      {
+        id: "cw_ai_smoke_maxd", brand: "Callaway", name: "PARADYM Ai SMOKE MAX D", type: "draw",
+        priceRange: "約4〜6万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, value: true,
+        summary: "Ai SMOKEのつかまり強化版。スライスを防ぎつつ高弾道キャリーで飛ばせる。",
+        pros: ["自然につかまって右へのミスが減る", "高弾道でキャリーを稼ぎやすい", "AIフェースの寛容性"],
+        cons: ["左への引っかけが持ち球の人には不向き", "弾道調整ウェイトは最小限"],
+        usedTip: "スライスに悩むアベレージゴルファーから特に支持が高い1本です。"
+      },
+      {
+        id: "cw_ai_smoke_td", brand: "Callaway", name: "PARADYM Ai SMOKE ◆◆◆", type: "lowspin",
+        priceRange: "約5〜7万円台", loft: "8° / 9° / 10.5°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, value: false,
+        summary: "コンパクトな450ccヘッドで操作性と低スピン強弾道を両立したトリプルダイヤモンド。",
+        pros: ["左へのミスを消しやすい重心設計", "打感がソリッドで心地よい", "強い中弾道で風にも負けない"],
+        cons: ["やさしさ重視の設計ではない", "打点がある程度安定している人向け"],
+        usedTip: "ツアーモデルの中では比較的扱いやすい部類に入ります。"
+      },
+      {
+        id: "ti_gt2", brand: "Titleist", name: "GT2", type: "balance",
+        priceRange: "約7〜9万円台", loft: "8° / 9° / 10° / 11°", flex: "R / SR / S / X",
+        draw: false, forgiving: true, lowspin: false, value: false,
+        summary: "タイトリストの伝統的な打感・顔つきに、優れた寛容性と初速性能を融合。",
+        pros: ["構えやすさと打感・打音の良さがトップクラス", "ミスヒット時の初速低下が少ない", "幅広いロフトラインナップ"],
+        cons: ["価格帯が高め", "強烈なスライス補正機能はない"],
+        usedTip: "所有満足度が高く、長く使える本格派ドライバーです。"
+      },
+      {
+        id: "ti_gt3", brand: "Titleist", name: "GT3", type: "lowspin",
+        priceRange: "約7〜9万円台", loft: "8° / 9° / 10° / 11°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, value: false,
+        summary: "自在な弾道調整と圧倒的なスピード性能を備えたアスリート向けモデル。",
+        pros: ["重心トラックで自分の打点に合わせられる", "引き締まった美顔で操作性抜群", "初速性能が非常に高い"],
+        cons: ["セッティングが合わないと難しく感じる", "価格が高め"],
+        usedTip: "スイングがある程度固まっている中上級者におすすめです。"
+      },
+      {
+        id: "dx_xxio13", brand: "DUNLOP", name: "XXIO 13（ゼクシオ13）", type: "draw",
+        priceRange: "約6〜8万円台", loft: "9.5° / 10.5° / 11.5°", flex: "R2 / R / SR / S",
+        draw: true, forgiving: true, lowspin: false, value: false,
+        summary: "軽く振れてしっかりつかまり、心地よい打音で高く飛ばせる国民的アベレージ機。",
+        pros: ["軽量設計でヘッドスピードが落ちにくい", "高弾道＆つかまりが抜群", "爽快な打音と高い寛容性"],
+        cons: ["ヘッドスピードが速い人（HS44以上）には軽すぎる", "定価はやや高め"],
+        usedTip: "ゆったりスイングしたい方や、右へのスライスを減らしたい方に最適です。"
+      },
+      {
+        id: "sr_zxi_max", brand: "SRIXON", name: "ZXi MAX", type: "forgiving",
+        priceRange: "約6〜7万円台", loft: "9° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: false,
+        summary: "スリクソン史上最大の寛容性と、新フェース素材による高い初速性能を両立。",
+        pros: ["構えやすいのにミスに強い", "打感が柔らかく球離れが良い", "国内メーカーならではの安心感"],
+        cons: ["強いドロー設計ではない", "中古流通量はまだこれから"],
+        usedTip: "アスリートブランドの見た目が好きで、やさしさも欲しい方に合います。"
+      },
+      {
+        id: "sr_zxi_ls", brand: "SRIXON", name: "ZXi LS", type: "lowspin",
+        priceRange: "約6〜7万円台", loft: "9° / 10.5°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, value: false,
+        summary: "吹き上がりを抑えた強弾道で、叩いても左に行きにくいロースピンモデル。",
+        pros: ["ロースピンでランが出やすい", "コントロール性能が高い", "ソリッドな打感"],
+        cons: ["ややハードなスペック", "上がりにくいと感じる場合あり"],
+        usedTip: "中上級者でスピン過多に悩んでいる方に好相性です。"
+      },
+      {
+        id: "bs_b2ht", brand: "BRIDGESTONE", name: "B2HT", type: "draw",
+        priceRange: "約4〜5万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, value: true,
+        summary: "高い直進性とやさしいつかまりで、日本人ゴルファーに非常に合いやすい名モデル。",
+        pros: ["球が上がりやすくキャリーが安定", "つかまりが良くスライスに強い", "価格も手頃になりつつある"],
+        cons: ["左へのミスが出やすいフッカーには不向き", "打音はやや高め"],
+        usedTip: "マークダウンや中古でのコスパが抜群の隠れた名器です。"
+      },
+      {
+        id: "ym_vd_m", brand: "YAMAHA", name: "RMX VD/M", type: "balance",
+        priceRange: "約4〜5万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "直進性と構えやすさを高次元で両立したヤマハの万能ドライバー。",
+        pros: ["寛容性が高く曲げにくい", "クセのない素直な打感と音", "中古相場が落ち着いており買いやすい"],
+        cons: ["強いドローバイアスはない", "大手3社に比べ店頭在庫は少なめ"],
+        usedTip: "コスパよく安定感のある1本を探している方にぴったりです。"
+      },
+      {
+        id: "mz_stmax", brand: "MIZUNO", name: "ST-MAX 230", type: "forgiving",
+        priceRange: "約4〜5万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "ミズノらしい美しい打感と、シリーズ最高峰の慣性モーメントを備えた1本。",
+        pros: ["直進安定性が非常に高い", "ミズノならではの心地よい打感", "価格がこなれていて高コスパ"],
+        cons: ["ロースピン特化ではない", "中古流通はやや少なめ"],
+        usedTip: "人とかぶりにくく、やさしくて打感の良いドライバーを求める方におすすめ。"
+      },
+      {
+        id: "pg_g425_max", brand: "PING", name: "G425 MAX（型落ち名器）", type: "value",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S / X",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "今なお中古市場で大人気の超寛容モデル。コスパ重視なら最有力候補。",
+        pros: ["とにかく曲がらない安心感", "中古流通が多く好みのシャフトを選びやすい", "3万円台から狙える高コスパ"],
+        cons: ["打音がやや金属的で好みが分かれる", "最新作よりわずかに初速が落ちる場合あり"],
+        usedTip: "初めての中古ドライバー選びで絶対に候補に入れたい定番名器です。"
+      },
+      {
+        id: "tm_stealth2", brand: "TaylorMade", name: "STEALTH 2（型落ち名器）", type: "value",
+        priceRange: "約3万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "初代ステルスより大幅にやさしく進化したカーボンフェース世代のコスパモデル。",
+        pros: ["カーボンフェース特有の初速の速さ", "構えやすくバランス良好", "中古価格が非常に手頃"],
+        cons: ["フェースの傷や状態を事前確認推奨", "極端なつかまり機能はない"],
+        usedTip: "状態の良い中古を探せば、最新機と比べても遜色ない飛距離性能を手に入れられます。"
+      },
+      {
+        id: "cw_paradym", brand: "Callaway", name: "PARADYM（型落ち名器）", type: "value",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, value: true,
+        summary: "360°カーボンシャーシを採用し、飛距離と安定感で一世を風靡した名機。",
+        pros: ["ミスに強く飛距離の再現性が高い", "打感・デザインともに高評価", "型落ちで価格が魅力的"],
+        cons: ["新品在庫は減少中", "クラウンの色味は好みが分かれる"],
+        usedTip: "中古のスタンダードまたはX（ドロー系）はコスパ重視派の狙い目です。"
+      }
+    ];
+
+    // 3. 5問診断ロジック
+    const QUESTIONS = [
+      {
+        title: "Q1. ドライバーで一番多い「ミス・悩み」はどれですか？",
+        options: [
+          { label: "右へのスライス・プッシュアウトが多い", scores: { draw: 4, forgiving: 1 } },
+          { label: "打点がバラついて左右に大きく曲がる", scores: { forgiving: 4, balance: 1 } },
+          { label: "弾道が吹き上がって飛距離をロスしている", scores: { lowspin: 4 } },
+          { label: "大きな癖はないが、もっと安定して飛ばしたい", scores: { balance: 3, forgiving: 2 } }
+        ]
+      },
+      {
+        title: "Q2. 現在のヘッドスピード（目安）に近いのは？",
+        options: [
+          { label: "〜39m/s（ゆったり振る・軽さやつかまり重視）", scores: { draw: 3, forgiving: 2 } },
+          { label: "40〜43m/s（平均的なスピード）", scores: { balance: 3, forgiving: 2, value: 1 } },
+          { label: "44m/s以上（しっかり叩いて飛ばしたい）", scores: { lowspin: 4, balance: 1 } }
+        ]
+      },
+      {
+        title: "Q3. 予算感として一番近いものは？",
+        options: [
+          { label: "3〜4万円台（型落ち名器・中古コスパ重視）", scores: { value: 5 } },
+          { label: "5〜6万円台（機能と価格のバランス重視）", scores: { balance: 2, draw: 2, forgiving: 2 } },
+          { label: "6〜9万円台（最新モデル・妥協なし）", scores: { forgiving: 2, lowspin: 2, balance: 2 } }
+        ]
+      },
+      {
+        title: "Q4. クラブの「構えやすさ・見た目」の好みは？",
+        options: [
+          { label: "ヘッドが大きめでとにかく安心感がある方がいい", scores: { forgiving: 3, draw: 2 } },
+          { label: "オーソドックスでクセのない顔つきが好き", scores: { balance: 3, value: 1 } },
+          { label: "小ぶりでシャープなアスリート顔が好き", scores: { lowspin: 3 } }
+        ]
+      },
+      {
+        title: "Q5. 次のラウンドでドライバーに一番期待することは？",
+        options: [
+          { label: "OBを減らしてフェアウェイキープ率を上げたい", scores: { forgiving: 3, draw: 1 } },
+          { label: "右への恐怖心をなくして思い切り振り切りたい", scores: { draw: 3 } },
+          { label: "ランも含めた一発の最大飛距離を伸ばしたい", scores: { lowspin: 3, balance: 1 } },
+          { label: "無理な出費を抑えつつスコアを縮めたい", scores: { value: 4 } }
+        ]
+      }
+    ];
+
+    const TYPE_PROFILES = {
+      draw: {
+        badge: "おすすめタイプ",
+        title: "つかまり重視・スライス対策タイプ",
+        desc: "右へのミスやスライスを抑えて、ボールを自然と捕まえながら高弾道キャリーで飛ばせるドローバイアス系ドライバーが最適です。",
+        points: ["ヒール寄りの重心設計でフェースが返りやすい", "ロフトは10.5°以上を選ぶとさらに安定", "右への恐怖心が減りスイングがスムーズになる"]
+      },
+      forgiving: {
+        badge: "おすすめタイプ",
+        title: "高慣性モーメント・直進性タイプ",
+        desc: "打点が多少上下左右にズレてもヘッドがブレにくく、フェアウェイに残りやすい「曲げない」安心のモデルがあなたにぴったりです。",
+        points: ["OBリスクを減らしてスコアメイクが安定", "ミスヒット時の飛距離ロスが少ない", "まずはティーショットの安定感を上げたい人に最適"]
+      },
+      lowspin: {
+        badge: "おすすめタイプ",
+        title: "低スピン・強弾道アスリートタイプ",
+        desc: "ヘッドスピードを活かして吹き上がりを抑え、風にも負けない強い弾道とランで最大飛距離を狙えるロースピン系モデルが合います。",
+        points: ["左への引っかけを怖がらず叩いていける", "操作性と打感・打音の良さが際立つ", "スピン過多による飛距離ロスを解消"]
+      },
+      balance: {
+        badge: "おすすめタイプ",
+        title: "万能バランス・スタンダードタイプ",
+        desc: "飛距離・やさしさ・構えやすさの三拍子が揃った王道スタンダードモデル。幅広いシチュエーションでクセなく扱える1本です。",
+        points: ["上達してからも長く使い続けられる", "カスタムシャフトの選択肢も豊富", "比較の基準となる安心の定番設計"]
+      },
+      value: {
+        badge: "おすすめタイプ",
+        title: "高コスパ・型落ち名器タイプ",
+        desc: "最新モデルと遜色ない性能を持ちながら、価格がこなれて3〜4万円台から狙える「型落ちの名器」を選ぶのが最も賢い選択です。",
+        points: ["浮いた予算をウェッジや練習・ラウンド代に回せる", "評価が定まっておりハズレを引きにくい", "中古ショップで状態の良い個体を狙いやすい"]
+      }
+    };
+
+    let currentQ = 0;
+    let answers = [];
+    let selectedBrand = "all";
+    let selectedFeature = "all";
+    let lastResultType = null;
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("panel-" + tabName).classList.add("active");
+      if (tabName === "catalog") renderCatalog();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
+      document.getElementById("q-step-text").textContent = `質問 ${currentQ + 1} / ${QUESTIONS.length}`;
+      document.getElementById("q-progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("prev-btn").style.visibility = currentQ > 0 ? "visible" : "hidden";
+
+      let html = `<div class="q-title">${q.title}</div><div class="options">`;
+      q.options.forEach((opt, idx) => {
+        html += `<button class="option-btn" onclick="selectOption(${idx})">${opt.label}</button>`;
+      });
+      html += `</div>`;
+      document.getElementById("quiz-body").innerHTML = html;
+    }
+
+    function selectOption(idx) {
+      answers[currentQ] = idx;
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      answers = [];
+      document.getElementById("result-card").style.display = "none";
+      document.getElementById("quiz-card").style.display = "block";
+      renderQuestion();
+    }
+
+    function showResult() {
+      const scores = { draw: 0, forgiving: 0, lowspin: 0, balance: 0, value: 0 };
+      answers.forEach((optIdx, qIdx) => {
+        const s = QUESTIONS[qIdx].options[optIdx].scores;
+        Object.keys(s).forEach(k => { scores[k] += s[k]; });
+      });
+
+      const bestType = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+      lastResultType = bestType;
+      const profile = TYPE_PROFILES[bestType];
+      const recommended = PRODUCTS.filter(p => p.type === bestType).slice(0, 3);
+      const displayList = recommended.length > 0 ? recommended : PRODUCTS.slice(0, 3);
+
+      let html = `
+        <span class="result-badge">${profile.badge}</span>
+        <div class="result-type">${profile.title}</div>
+        <p class="result-desc">${profile.desc}</p>
+        <div class="spec-box">
+          <h3>このタイプを選ぶメリット・コツ</h3>
+          <ul>${profile.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+        </div>
+        <div class="section-subtitle">🎯 あなたにおすすめの候補モデル</div>
+        <div class="product-grid">
+          ${displayList.map(p => createProductCardHTML(p)).join("")}
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-accent" onclick="copyResultText()">📋 診断結果をコピーする</button>
+          <button class="btn btn-primary" onclick="goToCatalog()">全20機種を一覧で見る</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">もう一度診断する</button>
+        </div>
+      `;
+
+      document.getElementById("quiz-card").style.display = "none";
+      const rc = document.getElementById("result-card");
+      rc.innerHTML = html;
+      rc.style.display = "block";
+    }
+
+    function goToCatalog() {
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      switchTab("catalog", tabBtns[1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyResultText() {
+      if (!lastResultType) return;
+      const profile = TYPE_PROFILES[lastResultType];
+      const text = `【ゴルフ用ドライバー 診断結果】\n私の最適タイプは「${profile.title}」でした！\n#ゴルフドライバー診断 #ゴルフ\n${window.location.href}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("copy-toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    }
+
+    function createProductCardHTML(p) {
+      const tags = [];
+      if (p.draw) tags.push("つかまり重視");
+      if (p.forgiving) tags.push("直進性・高MOI");
+      if (p.lowspin) tags.push("低スピン");
+      if (p.value) tags.push("高コスパ");
+
+      return `
+        <div class="product-card">
+          <div>
+            <div class="p-brand">${p.brand}</div>
+            <div class="p-name">${p.name}</div>
+            <div class="p-price">参考：${p.priceRange}</div>
+            <div class="p-tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div class="p-meta">ロフト：${p.loft} ／ フレックス：${p.flex}<br/>${p.summary}</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="openProductModal('${p.id}')">詳細スペック・最安値を見る</button>
+        </div>
+      `;
+    }
+
+    function initBrandFilters() {
+      const brands = ["all", ...new Set(PRODUCTS.map(p => p.brand))];
+      const wrap = document.getElementById("brand-filters");
+      wrap.innerHTML = brands.map(b =>
+        `<button class="chip ${b === "all" ? "active" : ""}" onclick="setBrandFilter('${b}', this)">${b === "all" ? "すべて" : b}</button>`
+      ).join("");
+    }
+
+    function setBrandFilter(brand, btnEl) {
+      selectedBrand = brand;
+      document.querySelectorAll("#brand-filters .chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function setFeatureFilter(feature, btnEl) {
+      selectedFeature = feature;
+      document.querySelectorAll("#feature-filters .chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      let list = PRODUCTS;
+      if (selectedBrand !== "all") list = list.filter(p => p.brand === selectedBrand);
+      if (selectedFeature === "draw") list = list.filter(p => p.draw);
+      if (selectedFeature === "forgiving") list = list.filter(p => p.forgiving);
+      if (selectedFeature === "lowspin") list = list.filter(p => p.lowspin);
+      if (selectedFeature === "value") list = list.filter(p => p.value);
+
+      document.getElementById("catalog-count").textContent = `表示中：${list.length} / ${PRODUCTS.length} 機種`;
+      document.getElementById("catalog-grid").innerHTML = list.length > 0
+        ? list.map(p => createProductCardHTML(p)).join("")
+        : `<p style="color:#6b7280; font-size:0.9rem; grid-column:1/-1; padding:12px 0;">条件に合うモデルが見つかりませんでした。別の絞り込みをお試しください。</p>`;
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const links = AFFILIATE_LINKS[id] || { amazon: "#", rakuten: "#", yahoo: "#", gdo: "#" };
+
+      document.getElementById("modal-body").innerHTML = `
+        <div class="p-brand">${p.brand}</div>
+        <h2 style="font-size:1.3rem; margin:2px 0 8px; color:var(--primary);">${p.name}</h2>
+        <div class="p-price">参考価格帯：${p.priceRange}</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">${p.summary}</p>
+        <table class="spec-table">
+          <tr><th>ロフト角</th><td>${p.loft}</td></tr>
+          <tr><th>シャフト硬さ（目安）</th><td>${p.flex}</td></tr>
+          <tr><th>つかまり（ドロー系）</th><td>${p.draw ? "◎ つかまりやすい" : "標準〜控えめ"}</td></tr>
+          <tr><th>直進性（寛容性）</th><td>${p.forgiving ? "◎ 非常に高い" : "標準〜操作性重視"}</td></tr>
+          <tr><th>スピン性能</th><td>${p.lowspin ? "低スピン（強弾道）" : "標準〜高弾道"}</td></tr>
+        </table>
+        <div class="pros-cons">
+          <div class="pc-box pros"><h4>👍 良い点</h4><ul>${p.pros.map(i => `<li>${i}</li>`).join("")}</ul></div>
+          <div class="pc-box cons"><h4>⚠ 注意点</h4><ul>${p.cons.map(i => `<li>${i}</li>`).join("")}</ul></div>
+        </div>
+        <div class="used-tip"><strong>💡 購入・中古チェックのヒント：</strong><br/>${p.usedTip}</div>
+        <div class="shop-title">各ショップで在庫・最新価格をチェック</div>
+        <div class="shop-grid">
+          <a href="${links.amazon}" target="_blank" rel="nofollow noopener" class="shop-btn btn-amazon">Amazonで見る</a>
+          <a href="${links.rakuten}" target="_blank" rel="nofollow noopener" class="shop-btn btn-rakuten">楽天市場で見る</a>
+          <a href="${links.yahoo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-yahoo">Yahoo!で見る</a>
+          <a href="${links.gdo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-gdo">GDOで見る</a>
+        </div>
+      `;
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "product-modal") closeProductModal();
+    }
+
+    initBrandFilters();
+    renderQuestion();
+  </script>
+</body>
+</html>

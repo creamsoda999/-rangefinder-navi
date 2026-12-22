@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中古ドライバー 診断＆型落ち名器20機種比較ナビ</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --accent-dark: #b0804f;
+      --bg: #f4f7f5;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --badge-bg: #e8f3ee;
+      --badge-text: #1b4332;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8e4;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .progress-wrap { margin-bottom: 20px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      width: 20%;
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .q-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary-light);
+      background: #f0f7f3;
+    }
+
+    .option-btn::after {
+      content: "›";
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); color: #1f2937; }
+    .btn-accent:hover { background: var(--accent-dark); color: #fff; }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-type {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      font-size: 0.94rem;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    .spec-box {
+      background: #f8faf9;
+      border: 1px solid #dce6e0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .spec-box h3 { font-size: 0.92rem; color: var(--primary); margin-bottom: 8px; }
+    .spec-box ul { padding-left: 18px; color: #374151; }
+    .spec-box li { margin-bottom: 4px; }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-group { margin-bottom: 14px; }
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--primary-light); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+      border-color: #c7d9ce;
+    }
+
+    .p-brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .p-name { font-size: 1.02rem; font-weight: 800; margin: 2px 0 8px; color: var(--text); }
+    .p-price { font-size: 0.88rem; font-weight: 700; color: #b45309; margin-bottom: 10px; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    .p-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      z-index: 1000;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: #e5e7eb; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.86rem; }
+    .spec-table th, .spec-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .spec-table th { width: 36%; color: var(--text-muted); font-weight: 600; background: #f9fafb; }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pc-box { padding: 12px; border-radius: 10px; font-size: 0.84rem; }
+    .pc-box.pros { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .pc-box.cons { background: var(--danger-bg); border: 1px solid #fecaca; }
+    .pc-box h4 { font-size: 0.84rem; margin-bottom: 6px; }
+    .pc-box ul { padding-left: 16px; }
+
+    .used-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+      color: #78350f;
+    }
+
+    .shop-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); text-align: center; }
+    .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shop-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .shop-btn:hover { opacity: 0.88; }
+    .btn-gp { background: #007a33; }
+    .btn-gdo { background: #005bac; }
+    .btn-rakuten { background: #bf0000; }
+    .btn-yahoo { background: #ff0033; }
+
+    .note-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    .count-info { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2000;
+    }
+
+    .copy-toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏌️ 中古ドライバー 診断＆型落ち名器20機種ナビ</h1>
+    <p>予算1〜4万円台でも妥協しない！5問の診断で後悔しない型落ち名器が見つかります</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz', this)">📝 5問で中古名器を診断</button>
+      <button class="tab-btn" onclick="switchTab('catalog', this)">📋 型落ち名器一覧（20機種）</button>
+    </div>
+
+    <div id="panel-quiz" class="panel active">
+      <div class="card" id="quiz-card">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="q-step-text">質問 1 / 5</span>
+            <span id="q-progress-pct">20%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div id="quiz-body"></div>
+        <div class="nav-btns">
+          <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" style="visibility: hidden;">← 前に戻る</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">最初からやり直す</button>
+        </div>
+      </div>
+
+      <div class="card" id="result-card" style="display: none;"></div>
+    </div>
+
+    <div id="panel-catalog" class="panel">
+      <div class="card">
+        <div class="filter-group">
+          <span class="filter-label">メーカーで絞り込む</span>
+          <div class="filter-chips" id="brand-filters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">悩み・価格帯で絞り込む</span>
+          <div class="filter-chips" id="feature-filters">
+            <button class="chip active" onclick="setFeatureFilter('all', this)">すべて</button>
+            <button class="chip" onclick="setFeatureFilter('draw', this)">スライス対策（つかまり）</button>
+            <button class="chip" onclick="setFeatureFilter('forgiving', this)">曲げない（直進性）</button>
+            <button class="chip" onclick="setFeatureFilter('lowspin', this)">低スピン（強弾道）</button>
+            <button class="chip" onclick="setFeatureFilter('budget', this)">2万円台以下の神コスパ</button>
+          </div>
+        </div>
+        <div class="count-info" id="catalog-count"></div>
+        <div class="product-grid" id="catalog-grid"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <div class="section-subtitle" style="margin-top: 0;">🔗 あわせて使える診断ツール</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;">
+        <a href="driver.html" style="display: block; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: #1f2937; background: #f8faf9;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #2d6a4f; margin-bottom: 4px;">ドライバー（新品・最新編）</div>
+          <div style="font-size: 0.92rem; font-weight: 700;">🏌️ ゴルフ用ドライバー 診断＆比較ナビ</div>
+        </a>
+        <a href="index.html" style="display: block; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: #1f2937; background: #f8faf9;">
+          <div style="font-size: 0.72rem; font-weight: 700; color: #2d6a4f; margin-bottom: 4px;">距離計ナビ</div>
+          <div style="font-size: 0.92rem; font-weight: 700;">⛳ ゴルフ用レーザー距離計 診断＆全20機種比較ナビ</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="note-footer">
+      運営：ゴルフギア診断＆比較ラボ<br />
+      ※掲載の中古相場・スペックは一般的な目安です。ご購入前に各ショップで状態・シャフト・在庫をご確認ください。<br />
+      ※当ページの各ショップボタンはアフィリエイト広告を利用できるリンク構造になっています。
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="product-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copy-toast">診断結果をコピーしました！</div>
+
+  <script>
+    // 1. アフィリエイトリンク一括管理エリア（中古ショップ向け）
+    const AFFILIATE_LINKS = {
+      pg_g425_max:    { gp: "https://example.com/gp/g425max",    gdo: "https://example.com/gdo/g425max",    rakuten: "https://example.com/rakuten/g425max",    yahoo: "https://example.com/yahoo/g425max" },
+      pg_g425_sft:    { gp: "https://example.com/gp/g425sft",    gdo: "https://example.com/gdo/g425sft",    rakuten: "https://example.com/rakuten/g425sft",    yahoo: "https://example.com/yahoo/g425sft" },
+      pg_g425_lst:    { gp: "https://example.com/gp/g425lst",    gdo: "https://example.com/gdo/g425lst",    rakuten: "https://example.com/rakuten/g425lst",    yahoo: "https://example.com/yahoo/g425lst" },
+      pg_g400_max:    { gp: "https://example.com/gp/g400max",    gdo: "https://example.com/gdo/g400max",    rakuten: "https://example.com/rakuten/g400max",    yahoo: "https://example.com/yahoo/g400max" },
+      tm_stealth2:    { gp: "https://example.com/gp/stealth2",   gdo: "https://example.com/gdo/stealth2",   rakuten: "https://example.com/rakuten/stealth2",   yahoo: "https://example.com/yahoo/stealth2" },
+      tm_stealth2_hd: { gp: "https://example.com/gp/stealth2hd", gdo: "https://example.com/gdo/stealth2hd", rakuten: "https://example.com/rakuten/stealth2hd", yahoo: "https://example.com/yahoo/stealth2hd" },
+      tm_sim2_max:    { gp: "https://example.com/gp/sim2max",    gdo: "https://example.com/gdo/sim2max",    rakuten: "https://example.com/rakuten/sim2max",    yahoo: "https://example.com/yahoo/sim2max" },
+      tm_sim2_maxd:   { gp: "https://example.com/gp/sim2maxd",   gdo: "https://example.com/gdo/sim2maxd",   rakuten: "https://example.com/rakuten/sim2maxd",   yahoo: "https://example.com/yahoo/sim2maxd" },
+      tm_m6:          { gp: "https://example.com/gp/m6",         gdo: "https://example.com/gdo/m6",         rakuten: "https://example.com/rakuten/m6",         yahoo: "https://example.com/yahoo/m6" },
+      cw_paradym:     { gp: "https://example.com/gp/paradym",    gdo: "https://example.com/gdo/paradym",    rakuten: "https://example.com/rakuten/paradym",    yahoo: "https://example.com/yahoo/paradym" },
+      cw_paradym_x:   { gp: "https://example.com/gp/paradymx",   gdo: "https://example.com/gdo/paradymx",   rakuten: "https://example.com/rakuten/paradymx",   yahoo: "https://example.com/yahoo/paradymx" },
+      cw_rogue_stmax: { gp: "https://example.com/gp/roguestmax", gdo: "https://example.com/gdo/roguestmax", rakuten: "https://example.com/rakuten/roguestmax", yahoo: "https://example.com/yahoo/roguestmax" },
+      cw_rogue_stmaxd:{ gp: "https://example.com/gp/roguestmaxd",gdo: "https://example.com/gdo/roguestmaxd",rakuten: "https://example.com/rakuten/roguestmaxd",yahoo: "https://example.com/yahoo/roguestmaxd" },
+      cw_epic_max:    { gp: "https://example.com/gp/epicmax",    gdo: "https://example.com/gdo/epicmax",    rakuten: "https://example.com/rakuten/epicmax",    yahoo: "https://example.com/yahoo/epicmax" },
+      ti_tsr2:        { gp: "https://example.com/gp/tsr2",       gdo: "https://example.com/gdo/tsr2",       rakuten: "https://example.com/rakuten/tsr2",       yahoo: "https://example.com/yahoo/tsr2" },
+      ti_tsr3:        { gp: "https://example.com/gp/tsr3",       gdo: "https://example.com/gdo/tsr3",       rakuten: "https://example.com/rakuten/tsr3",       yahoo: "https://example.com/yahoo/tsr3" },
+      ti_tsi2:        { gp: "https://example.com/gp/tsi2",       gdo: "https://example.com/gdo/tsi2",       rakuten: "https://example.com/rakuten/tsi2",       yahoo: "https://example.com/yahoo/tsi2" },
+      dx_xxio12:      { gp: "https://example.com/gp/xxio12",     gdo: "https://example.com/gdo/xxio12",     rakuten: "https://example.com/rakuten/xxio12",     yahoo: "https://example.com/yahoo/xxio12" },
+      sr_zx5_mk2:     { gp: "https://example.com/gp/zx5mk2",     gdo: "https://example.com/gdo/zx5mk2",     rakuten: "https://example.com/rakuten/zx5mk2",     yahoo: "https://example.com/yahoo/zx5mk2" },
+      bs_b2:          { gp: "https://example.com/gp/bsb2",       gdo: "https://example.com/gdo/bsb2",       rakuten: "https://example.com/rakuten/bsb2",       yahoo: "https://example.com/yahoo/bsb2" }
+    };
+
+    // 2. 中古・型落ち名器 全20モデル データベース
+    const PRODUCTS = [
+      {
+        id: "pg_g425_max", brand: "PING", name: "G425 MAX（2020年）", type: "forgiving",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S / X",
+        draw: false, forgiving: true, lowspin: false, budget: false,
+        summary: "中古市場で絶大な人気を誇る超寛容モデル。「とにかく曲げない」ならまず候補に入る名器。",
+        pros: ["オフセンターヒットに極めて強い", "流通量が多く好みのシャフトを探しやすい", "中古でも価値が落ちにくくリセール良好"],
+        cons: ["金属的な打音がやや大きめ", "つかまりに特化したモデルではない"],
+        usedTip: "クラウンの塗装欠けやソール傷をチェック。純正ALTA J CB SLATEは扱いやすく人気です。"
+      },
+      {
+        id: "pg_g425_sft", brand: "PING", name: "G425 SFT（2020年）", type: "draw",
+        priceRange: "約2.5〜3.5万円台", loft: "10.5°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: false,
+        summary: "スライサーの強い味方。ヒール寄り重心で自然につかまり、右へのOBを減らしやすい1本。",
+        pros: ["右へのスライスをしっかり抑制", "PINGらしい高い直進安定性", "中古相場がこなれて買いやすい"],
+        cons: ["ロフトが10.5°のみ（カチャカチャ調整可）", "打音は好みが分かれる"],
+        usedTip: "レンチが付属しているかも確認しておくとロフト・ライ角調整に便利です。"
+      },
+      {
+        id: "pg_g425_lst", brand: "PING", name: "G425 LST（2020年）", type: "lowspin",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, budget: false,
+        summary: "叩いても左に行きにくく、吹き上がりを抑えてランで飛ばせるロースピン名器。",
+        pros: ["強弾道で風にも負けにくい", "カスタムシャフト装着の中古が豊富", "構えやすい445ccヘッド"],
+        cons: ["HS43m/s未満だと球が上がりにくい場合あり", "MAXより寛容性は控えめ"],
+        usedTip: "TOUR 173-65や社外カスタム装着の中古品はアスリートに狙い目です。"
+      },
+      {
+        id: "pg_g400_max", brand: "PING", name: "G400 MAX（2018年）", type: "budget",
+        priceRange: "約2〜2.5万円台", loft: "9° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: true,
+        summary: "発売から年数が経っても手放さないゴルファーが多い伝説級のやさしい名器。",
+        pros: ["2万円台から狙える圧倒的コスパ", "G425より打音が引き締まって好みという声も多い", "直進性の高さが抜群"],
+        cons: ["年式的に状態の良い個体が減少中", "グリップ交換前提で探すと安心"],
+        usedTip: "ヘッドのクラウン傷・凹みの有無を写真でしっかり確認して選びましょう。"
+      },
+      {
+        id: "tm_stealth2", brand: "TaylorMade", name: "STEALTH 2（2023年）", type: "balance",
+        priceRange: "約2.5〜3.5万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: false,
+        summary: "初代ステルスから寛容性を大幅アップした第2世代カーボンフェース。価格も今が狙い目。",
+        pros: ["初速性能が非常に高く飛距離が出やすい", "適度につかまりクセが少ない", "年式が新しく中古の状態が良い個体が多い"],
+        cons: ["カーボンフェースの剥がれ・傷がないか要確認", "極端なスライス補正ではない"],
+        usedTip: "赤いフェース面の縁（接着部）とクラウンの傷を必ず確認してから購入しましょう。"
+      },
+      {
+        id: "tm_stealth2_hd", brand: "TaylorMade", name: "STEALTH 2 HD（2023年）", type: "draw",
+        priceRange: "約2.5〜3.5万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: false,
+        summary: "STEALTH 2のハイドロー（つかまり・高弾道）設計。右へのミスに悩む人に最適。",
+        pros: ["ボールが上がりやすく右へ逃げにくい", "ミスヒット時の初速ロスが少ない", "比較的新しい年式で手頃な価格"],
+        cons: ["左へのミスが出やすい人には不向き", "フェース状態の確認必須"],
+        usedTip: "ヘッドスピード40m/s前後なら10.5°＋純正SまたはRシャフトが扱いやすいです。"
+      },
+      {
+        id: "tm_sim2_max", brand: "TaylorMade", name: "SIM2 MAX（2021年）", type: "budget",
+        priceRange: "約2〜2.8万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: true,
+        summary: "チタンフェースの名残と圧倒的なやさしさで、中古ランキング常連の鉄板モデル。",
+        pros: ["2万円台で買える最高クラスのバランス", "打感と打音が非常に心地よい", "流通量が多く状態の良い品を選びやすい"],
+        cons: ["年式相応の擦り傷がある個体もある", "強烈なドローバイアスはない"],
+        usedTip: "初心者から中級者まで「迷ったらSIM2 MAX」と言えるほどの定番名器です。"
+      },
+      {
+        id: "tm_sim2_maxd", brand: "TaylorMade", name: "SIM2 MAX-D（2021年）", type: "draw",
+        priceRange: "約2〜2.8万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: true,
+        summary: "SIM2 MAXのつかまり強化版。予算2万円台でスライスを減らしたいなら最有力。",
+        pros: ["しっかりつかまり右へのOBを軽減", "打感が柔らかく安心感がある", "中古価格が非常に手頃"],
+        cons: ["人気ゆえに状態の良い個体は早く売れる", "フッカーは左に行きやすい"],
+        usedTip: "TENSEI BLUE TM50装着モデルは幅広いゴルファーに合わせやすいです。"
+      },
+      {
+        id: "tm_m6", brand: "TaylorMade", name: "M6（2019年）", type: "budget",
+        priceRange: "約1.5〜2万円台", loft: "9° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: true,
+        summary: "1万円台から狙える超高コスパ機。ツイストフェースで打点ブレにも強い。",
+        pros: ["初めてのマイドライバーにも最適な価格", "球が上がりやすくやさしい", "飛距離性能は今でも十分実戦級"],
+        cons: ["ヘッドカバーなしの中古も多い", "グリップが硬化していることがある"],
+        usedTip: "予算2万円以下でクラブを揃えたい方は、まずここから探すのがおすすめです。"
+      },
+      {
+        id: "cw_paradym", brand: "Callaway", name: "PARADYM（2023年）", type: "balance",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: false,
+        summary: "360°カーボンシャーシで飛距離と寛容性を両立したキャロウェイの代表作。",
+        pros: ["打点のブレに強くキャリーが安定", "引き締まった打感と美しいクラウン", "型落ちになりコスパ急上昇"],
+        cons: ["新品在庫はほぼ終了", "ネイビーのクラウンは好みが分かれる"],
+        usedTip: "後方のスライドウェイトが欠品していないかチェックしましょう。"
+      },
+      {
+        id: "cw_paradym_x", brand: "Callaway", name: "PARADYM X（2023年）", type: "draw",
+        priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: false,
+        summary: "PARADYMのドローバイアス仕様。やさしいつかまりと高弾道でスライスを卒業。",
+        pros: ["ボールが上がりやすく右へのミス激減", "高初速で飛距離も妥協なし", "比較的新しくきれいな中古が多い"],
+        cons: ["強いフック持ちには不向き", "価格帯は中古の中では中位"],
+        usedTip: "純正VENTUS TR 5 for Callawayとの組み合わせが定番で人気です。"
+      },
+      {
+        id: "cw_rogue_stmax", brand: "Callaway", name: "ROGUE ST MAX（2022年）", type: "forgiving",
+        priceRange: "約2.5〜3.2万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: true,
+        summary: "マットブラックの精悍な見た目と、オートマチックな直進性が魅力のヒット作。",
+        pros: ["左右のブレが少なく安定感が抜群", "艶消しクラウンで構えやすい", "2万円台後半から狙える高コスパ"],
+        cons: ["極端な操作性はない", "ソール後方の傷が目立ちやすい"],
+        usedTip: "SIM2 MAXと並ぶ中古人気モデル。つかまりが欲しければMAX Dも比較を。"
+      },
+      {
+        id: "cw_rogue_stmaxd", brand: "Callaway", name: "ROGUE ST MAX D（2022年）", type: "draw",
+        priceRange: "約2.5〜3.2万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: true,
+        summary: "ROGUE STシリーズのつかまり強化版。見た目もカッコよくやさしい1本。",
+        pros: ["ドロー系でもスッキリした構えやすさ", "右へのスライスをしっかり抑える", "コスパが非常に優秀"],
+        cons: ["低スピン強弾道タイプではない", "ヘッドスピードが速すぎる人には軽め"],
+        usedTip: "「いかにもスライサー向けな見た目は避けたい」という方に好評です。"
+      },
+      {
+        id: "cw_epic_max", brand: "Callaway", name: "EPIC MAX（2021年）", type: "budget",
+        priceRange: "約1.8〜2.5万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: true,
+        summary: "スピードフレーム搭載で高初速かつやさしい、1万円台後半から狙えるコスパ機。",
+        pros: ["球がよくつかまり上がりやすい", "価格が手頃で初心者にも買いやすい", "スライドウェイトで弾道微調整可能"],
+        cons: ["クラウンのグリーン差し色は好みが分かれる", "中古ではグリップ状態を確認推奨"],
+        usedTip: "状態の良いBランク以上を探せば長く使えるお買い得ドライバーです。"
+      },
+      {
+        id: "ti_tsr2", brand: "Titleist", name: "TSR2（2022年）", type: "balance",
+        priceRange: "約3.5〜4.5万円台", loft: "8° / 9° / 10° / 11°", flex: "R / SR / S / X",
+        draw: false, forgiving: true, lowspin: false, budget: false,
+        summary: "タイトリストらしい美顔・打感を残しながら、驚くほどミスに強くなった名器。",
+        pros: ["構えやすさと打感がトップクラス", "芯を外しても初速が落ちにくい", "最新GTシリーズより大幅に手頃"],
+        cons: ["中古の中でもやや価格が高め", "スライサー専用の強つかまり設計ではない"],
+        usedTip: "「所有満足度も飛距離もやさしさも欲しい」中上級者にイチオシです。"
+      },
+      {
+        id: "ti_tsr3", brand: "Titleist", name: "TSR3（2022年）", type: "lowspin",
+        priceRange: "約3.5〜4.5万円台", loft: "8° / 9° / 10° / 11°", flex: "S / X",
+        draw: false, forgiving: false, lowspin: true, budget: false,
+        summary: "ツアープロからアマチュア上級者まで絶大な支持を集める低スピン・操作性モデル。",
+        pros: ["自分の打点に合わせて重心位置を移動可能", "強烈な初速と強弾道", "所有感を満たすシャープな顔"],
+        cons: ["打点がバラつくと飛距離ロスが大きい", "HS43m/s以上向け"],
+        usedTip: "SureFit CGトラックのウェイトのサビやネジ山も念のため確認しましょう。"
+      },
+      {
+        id: "ti_tsi2", brand: "Titleist", name: "TSi2（2020年）", type: "budget",
+        priceRange: "約2〜2.8万円台", loft: "9° / 10° / 11°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: true,
+        summary: "ATI 425チタンフェースを採用し、タイトリストをグッと身近にした高評価モデル。",
+        pros: ["2万円台でタイトリストの極上打感が手に入る", "寛容性と直進性が高い", "癖が少なく上達しても使える"],
+        cons: ["スライスを強力に補正する機能はない", "中古相場は少しずつ値下がり中"],
+        usedTip: "TSR2と迷うなら、まずコスパに優れたTSi2から試すのも賢い選択です。"
+      },
+      {
+        id: "dx_xxio12", brand: "DUNLOP", name: "XXIO 12（2021年）", type: "draw",
+        priceRange: "約2.5〜3.5万円台", loft: "9.5° / 10.5° / 11.5°", flex: "R2 / R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: false,
+        summary: "軽く振れて高弾道＆しっかりつかまる、シニアやエンジョイ勢にも愛される定番。",
+        pros: ["圧倒的な振りやすさと軽さ", "爽快な打音と高いキャリー性能", "右へのスライスに強い"],
+        cons: ["HS44m/s以上には軽すぎてタイミングが合いにくい", "ネイビー/レッドの色味は好み次第"],
+        usedTip: "新品定価が高いため、中古で状態の良いXXIO 12を狙うのは非常に賢いです。"
+      },
+      {
+        id: "sr_zx5_mk2", brand: "SRIXON", name: "ZX5 Mk II（2022年）", type: "balance",
+        priceRange: "約2.8〜3.8万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
+        draw: false, forgiving: true, lowspin: false, budget: false,
+        summary: "アスリートらしい精悍な顔つきながら、直進性と初速性能が非常に高い国産名器。",
+        pros: ["構えやすく左へのミスが出にくい", "リバウンドフレームによる高い初速", "中古価格がこなれてお買い得"],
+        cons: ["強いドロー設計ではない", "打音はややしっかりめ"],
+        usedTip: "海外3大メーカー以外で「カッコよくて飛ぶ1本」を探す方におすすめです。"
+      },
+      {
+        id: "bs_b2", brand: "BRIDGESTONE", name: "B2（2021年）", type: "budget",
+        priceRange: "約1.8〜2.5万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
+        draw: true, forgiving: true, lowspin: false, budget: true,
+        summary: "日本人ゴルファーに合わせて設計された、つかまりと高さが絶妙な隠れた名器。",
+        pros: ["1万円台後半〜2万円台前半の神コスパ", "つかまりが良くスライスに強い", "クセが少なく初めてでもすぐ馴染む"],
+        cons: ["フッカーは左のミスに注意", "中古流通はやや少なめ"],
+        usedTip: "「安くて状態が良い、スライスしない国産ドライバー」を探すなら穴場モデルです。"
+      }
+    ];
+
+    // 3. 5問診断ロジック（中古ドライバー特化）
+    const QUESTIONS = [
+      {
+        title: "Q1. 中古ドライバーの予算はどれくらいですか？",
+        options: [
+          { label: "1.5〜2万円台（とにかく安く神コスパ名器を狙いたい）", scores: { budget: 5, balance: 1 } },
+          { label: "2.5〜3.5万円台（状態と年式のバランス重視）", scores: { forgiving: 2, draw: 2, balance: 2 } },
+          { label: "3.5〜4.5万円台（新しめの型落ちハイエンドを狙いたい）", scores: { forgiving: 2, lowspin: 2, balance: 2 } }
+        ]
+      },
+      {
+        title: "Q2. ティーショットで一番多いミス・悩みは？",
+        options: [
+          { label: "右へのスライス・プッシュアウトを減らしたい", scores: { draw: 5, budget: 1 } },
+          { label: "打点がバラついて左右に曲がる・OBが多い", scores: { forgiving: 5, budget: 1 } },
+          { label: "吹き上がりを抑えて強い弾道・ランで飛ばしたい", scores: { lowspin: 5 } },
+          { label: "大きな癖はないのでバランス良く飛ばしたい", scores: { balance: 4, forgiving: 1 } }
+        ]
+      },
+      {
+        title: "Q3. 現在のヘッドスピード（目安）は？",
+        options: [
+          { label: "〜39m/s（軽く振って球を上げたい・つかまえたい）", scores: { draw: 3, budget: 2 } },
+          { label: "40〜43m/s（一般的なアマチュア平均）", scores: { balance: 3, forgiving: 2, budget: 1 } },
+          { label: "44m/s以上（しっかり叩いて飛ばしたい）", scores: { lowspin: 4, balance: 1 } }
+        ]
+      },
+      {
+        title: "Q4. 中古クラブ選びで一番重視するポイントは？",
+        options: [
+          { label: "「流通量の多さ」で状態やシャフトを選びやすいこと", scores: { forgiving: 3, budget: 2 } },
+          { label: "打感・構えやすさなど「所有満足度」の高さ", scores: { balance: 3, lowspin: 2 } },
+          { label: "とにかくスコアに直結する「やさしさ・直進性」", scores: { forgiving: 3, draw: 2 } }
+        ]
+      },
+      {
+        title: "Q5. どのタイプの見た目が好きですか？",
+        options: [
+          { label: "大きめで安心感のあるヘッド", scores: { forgiving: 3, draw: 2 } },
+          { label: "クセがなくオーソドックスな顔", scores: { balance: 3, budget: 2 } },
+          { label: "小ぶりで引き締まったアスリート顔", scores: { lowspin: 3 } }
+        ]
+      }
+    ];
+
+    const TYPE_PROFILES = {
+      budget: {
+        badge: "おすすめ中古タイプ",
+        title: "2万円台以下・神コスパ名器タイプ",
+        desc: "最新モデルと遜色ない飛距離・寛容性を持ちながら、1.5〜2万円台で買える歴代のヒット名器があなたにぴったりです。浮いた予算を練習やラウンドに回せます。",
+        points: ["評価が固まっており中古でもハズレを引きにくい", "グリップが硬化していたら交換（1,500円前後）すると新品同様に", "年式が少し古いためクラウン・フェース傷は写真で確認推奨"]
+      },
+      forgiving: {
+        badge: "おすすめ中古タイプ",
+        title: "高直進性・曲げない鉄板名器タイプ",
+        desc: "打点が上下左右にブレてもヘッドが暴れにくく、フェアウェイに残りやすい「超寛容モデル」が最適です。中古市場でも流通量が多く、良い個体を選びやすいです。",
+        points: ["ティーショットのOBを減らして安定して100切り・90切りへ", "リセールバリューも高く買い替え時の損が少ない", "G425 MAXやROGUE ST MAXなど定番から選ぶと安心"]
+      },
+      draw: {
+        badge: "おすすめ中古タイプ",
+        title: "つかまり重視・スライス救済タイプ",
+        desc: "右へのスライスやプッシュアウトに悩む方に最適な「ドローバイアス（つかまり系）」の中古名器です。ロフト10.5°以上を選ぶとさらにキャリーが伸びやすくなります。",
+        points: ["スイング改造の前にクラブの力で右へのOBを軽減", "中古なら状態の良いSFT・MAX D・HD系が2〜3万円台で狙える", "球が上がりやすいため冬のラウンドでも活躍"]
+      },
+      lowspin: {
+        badge: "おすすめ中古タイプ",
+        title: "低スピン・強弾道アスリートタイプ",
+        desc: "吹き上がりを抑えて強い弾道とランで飛ばせるロースピン系の中古名器。定価が高いモデルでも、型落ちなら3〜4万円台でカスタムシャフト装着品まで狙えます。",
+        points: ["左への引っかけを怖がらず叩いていける安心感", "中古なら社外カスタムシャフト付きでお得に買えることも", "HS43m/s以上の方に特にフィットしやすい"]
+      },
+      balance: {
+        badge: "おすすめ中古タイプ",
+        title: "万能バランス・スタンダード名器タイプ",
+        desc: "飛距離・やさしさ・構えやすさ・打感のすべてが高水準な王道スタンダードモデル。上達してからも長く使い続けられる納得の1本です。",
+        points: ["比較の基準になるクセの少ない設計", "新しめの年式でもマークダウン＆中古でお得に購入可能", "コースコンディションを問わず安定して使える"]
+      }
+    };
+
+    let currentQ = 0;
+    let answers = [];
+    let selectedBrand = "all";
+    let selectedFeature = "all";
+    let lastResultType = null;
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("panel-" + tabName).classList.add("active");
+      if (tabName === "catalog") renderCatalog();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
+      document.getElementById("q-step-text").textContent = `質問 ${currentQ + 1} / ${QUESTIONS.length}`;
+      document.getElementById("q-progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("prev-btn").style.visibility = currentQ > 0 ? "visible" : "hidden";
+
+      let html = `<div class="q-title">${q.title}</div><div class="options">`;
+      q.options.forEach((opt, idx) => {
+        html += `<button class="option-btn" onclick="selectOption(${idx})">${opt.label}</button>`;
+      });
+      html += `</div>`;
+      document.getElementById("quiz-body").innerHTML = html;
+    }
+
+    function selectOption(idx) {
+      answers[currentQ] = idx;
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      answers = [];
+      document.getElementById("result-card").style.display = "none";
+      document.getElementById("quiz-card").style.display = "block";
+      renderQuestion();
+    }
+
+    function showResult() {
+      const scores = { budget: 0, forgiving: 0, draw: 0, lowspin: 0, balance: 0 };
+      answers.forEach((optIdx, qIdx) => {
+        const s = QUESTIONS[qIdx].options[optIdx].scores;
+        Object.keys(s).forEach(k => { scores[k] += s[k]; });
+      });
+
+      const bestType = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+      lastResultType = bestType;
+      const profile = TYPE_PROFILES[bestType];
+      const recommended = PRODUCTS.filter(p => p.type === bestType).slice(0, 3);
+      const displayList = recommended.length > 0 ? recommended : PRODUCTS.slice(0, 3);
+
+      let html = `
+        <span class="result-badge">${profile.badge}</span>
+        <div class="result-type">${profile.title}</div>
+        <p class="result-desc">${profile.desc}</p>
+        <div class="spec-box">
+          <h3>中古で選ぶときのコツ</h3>
+          <ul>${profile.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+        </div>
+        <div class="section-subtitle">🎯 あなたにおすすめの中古・型落ち名器</div>
+        <div class="product-grid">
+          ${displayList.map(p => createProductCardHTML(p)).join("")}
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-accent" onclick="copyResultText()">📋 診断結果をコピーする</button>
+          <button class="btn btn-primary" onclick="goToCatalog()">全20機種を一覧で見る</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">もう一度診断する</button>
+        </div>
+      `;
+
+      document.getElementById("quiz-card").style.display = "none";
+      const rc = document.getElementById("result-card");
+      rc.innerHTML = html;
+      rc.style.display = "block";
+    }
+
+    function goToCatalog() {
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      switchTab("catalog", tabBtns[1]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyResultText() {
+      if (!lastResultType) return;
+      const profile = TYPE_PROFILES[lastResultType];
+      const text = `【中古ドライバー名器 診断結果】\n私に合うタイプは「${profile.title}」でした！\n#中古ドライバー診断 #ゴルフ\n${window.location.href}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("copy-toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    }
+
+    function createProductCardHTML(p) {
+      const tags = [];
+      if (p.draw) tags.push("スライス対策");
+      if (p.forgiving) tags.push("直進性・高MOI");
+      if (p.lowspin) tags.push("低スピン");
+      if (p.budget) tags.push("2万円台以下");
+
+      return `
+        <div class="product-card">
+          <div>
+            <div class="p-brand">${p.brand}</div>
+            <div class="p-name">${p.name}</div>
+            <div class="p-price">中古相場：${p.priceRange}</div>
+            <div class="p-tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div class="p-meta">ロフト：${p.loft} ／ フレックス：${p.flex}<br/>${p.summary}</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="openProductModal('${p.id}')">詳細・中古在庫をチェック</button>
+        </div>
+      `;
+    }
+
+    function initBrandFilters() {
+      const brands = ["all", ...new Set(PRODUCTS.map(p => p.brand))];
+      const wrap = document.getElementById("brand-filters");
+      wrap.innerHTML = brands.map(b =>
+        `<button class="chip ${b === "all" ? "active" : ""}" onclick="setBrandFilter('${b}', this)">${b === "all" ? "すべて" : b}</button>`
+      ).join("");
+    }
+
+    function setBrandFilter(brand, btnEl) {
+      selectedBrand = brand;
+      document.querySelectorAll("#brand-filters .chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function setFeatureFilter(feature, btnEl) {
+      selectedFeature = feature;
+      document.querySelectorAll("#feature-filters .chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      let list = PRODUCTS;
+      if (selectedBrand !== "all") list = list.filter(p => p.brand === selectedBrand);
+      if (selectedFeature === "draw") list = list.filter(p => p.draw);
+      if (selectedFeature === "forgiving") list = list.filter(p => p.forgiving);
+      if (selectedFeature === "lowspin") list = list.filter(p => p.lowspin);
+      if (selectedFeature === "budget") list = list.filter(p => p.budget);
+
+      document.getElementById("catalog-count").textContent = `表示中：${list.length} / ${PRODUCTS.length} 機種`;
+      document.getElementById("catalog-grid").innerHTML = list.length > 0
+        ? list.map(p => createProductCardHTML(p)).join("")
+        : `<p style="color:#6b7280; font-size:0.9rem; grid-column:1/-1; padding:12px 0;">条件に合うモデルが見つかりませんでした。別の絞り込みをお試しください。</p>`;
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const links = AFFILIATE_LINKS[id] || { gp: "#", gdo: "#", rakuten: "#", yahoo: "#" };
+
+      document.getElementById("modal-body").innerHTML = `
+        <div class="p-brand">${p.brand}</div>
+        <h2 style="font-size:1.3rem; margin:2px 0 8px; color:var(--primary);">${p.name}</h2>
+        <div class="p-price">中古相場目安：${p.priceRange}</div>
+        <p style="font-size:0.9rem; margin-bottom:10px;">${p.summary}</p>
+        <table class="spec-table">
+          <tr><th>ロフト角</th><td>${p.loft}</td></tr>
+          <tr><th>シャフト硬さ（目安）</th><td>${p.flex}</td></tr>
+          <tr><th>つかまり（ドロー系）</th><td>${p.draw ? "◎ つかまりやすい" : "標準〜控えめ"}</td></tr>
+          <tr><th>直進性（寛容性）</th><td>${p.forgiving ? "◎ 非常に高い" : "標準〜操作性重視"}</td></tr>
+          <tr><th>スピン性能</th><td>${p.lowspin ? "低スピン（強弾道）" : "標準〜高弾道"}</td></tr>
+        </table>
+        <div class="pros-cons">
+          <div class="pc-box pros"><h4>👍 良い点</h4><ul>${p.pros.map(i => `<li>${i}</li>`).join("")}</ul></div>
+          <div class="pc-box cons"><h4>⚠ 注意点</h4><ul>${p.cons.map(i => `<li>${i}</li>`).join("")}</ul></div>
+        </div>
+        <div class="used-tip"><strong>💡 中古購入時のチェックポイント：</strong><br/>${p.usedTip}</div>
+        <div class="shop-title">各ショップで中古在庫・状態をチェック</div>
+        <div class="shop-grid">
+          <a href="${links.gp}" target="_blank" rel="nofollow noopener" class="shop-btn btn-gp">ゴルフパートナーで見る</a>
+          <a href="${links.gdo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-gdo">GDO中古で見る</a>
+          <a href="${links.rakuten}" target="_blank" rel="nofollow noopener" class="shop-btn btn-rakuten">楽天市場で見る</a>
+          <a href="${links.yahoo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-yahoo">Yahoo!で見る</a>
+        </div>
+      `;
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "product-modal") closeProductModal();
+    }
+
+    initBrandFilters();
+    renderQuestion();
+  </script>
+</body>
+</html>
