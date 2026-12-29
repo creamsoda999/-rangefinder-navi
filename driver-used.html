@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中古ドライバー 診断＆型落ち名器20機種比較ナビ</title>
+  <title>型落ち名器・中古ドライバー診断（全20機種）｜クラブ沼卒業生の買い換え判断ナビ</title>
   <style>
     :root {
       --primary: #1b4332;
@@ -439,9 +439,11 @@
 <body>
 
   <header>
-    <h1>🏌️ 中古ドライバー 診断＆型落ち名器20機種ナビ</h1>
+    <h1>🏌️ 型落ち名器・中古ドライバー 診断</h1>
     <p>予算1〜4万円台でも妥協しない！5問の診断で後悔しない型落ち名器が見つかります</p>
   </header>
+<div style="max-width:960px;margin:14px auto 0;padding:0 16px;"><div style="background:#fff8e6;border:1px solid #e5c07b;border-radius:12px;padding:12px 16px;font-size:0.85rem;line-height:1.7;color:#5b4a1f;"><strong>【広告表記】</strong>現在このページに広告リンクは設置していません。今後アフィリエイト広告を利用する場合は、ページ冒頭と購入リンクの近くに「広告・PR」と明示します。　最終更新：2026年12月29日　<a href="index.html" style="color:#1b4332;font-weight:700;">トップ（買い換え危険度診断）へ戻る</a></div></div>
+
 
   <div class="container">
     <div class="tabs">
@@ -483,7 +485,7 @@
             <button class="chip" onclick="setFeatureFilter('draw', this)">スライス対策（つかまり）</button>
             <button class="chip" onclick="setFeatureFilter('forgiving', this)">曲げない（直進性）</button>
             <button class="chip" onclick="setFeatureFilter('lowspin', this)">低スピン（強弾道）</button>
-            <button class="chip" onclick="setFeatureFilter('budget', this)">2万円台以下の神コスパ</button>
+            <button class="chip" onclick="setFeatureFilter('budget', this)">2万円台以下の価格帯</button>
           </div>
         </div>
         <div class="count-info" id="catalog-count"></div>
@@ -495,7 +497,7 @@
       <div class="section-subtitle" style="margin-top: 0;">🔗 あわせて使える診断ツール</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;">
         <a href="driver.html" style="display: block; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: #1f2937; background: #f8faf9;">
-          <div style="font-size: 0.72rem; font-weight: 700; color: #2d6a4f; margin-bottom: 4px;">ドライバー（新品・最新編）</div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: #2d6a4f; margin-bottom: 4px;">ドライバー（定番モデル編）</div>
           <div style="font-size: 0.92rem; font-weight: 700;">🏌️ ゴルフ用ドライバー 診断＆比較ナビ</div>
         </a>
         <a href="index.html" style="display: block; padding: 14px; border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: #1f2937; background: #f8faf9;">
@@ -506,9 +508,9 @@
     </div>
 
     <div class="note-footer">
-      運営：ゴルフギア診断＆比較ラボ<br />
+      運営：クラブ沼卒業生の買い換え判断ナビ<br />
       ※掲載の中古相場・スペックは一般的な目安です。ご購入前に各ショップで状態・シャフト・在庫をご確認ください。<br />
-      ※当ページの各ショップボタンはアフィリエイト広告を利用できるリンク構造になっています。
+      ※現在、このページに広告リンクは設置していません。今後アフィリエイト広告を利用する場合は、ページ冒頭とリンクの近くに「広告・PR」と明示します。
     </div>
   </div>
 
@@ -523,28 +525,7 @@
 
   <script>
     // 1. アフィリエイトリンク一括管理エリア（中古ショップ向け）
-    const AFFILIATE_LINKS = {
-      pg_g425_max:    { gp: "https://example.com/gp/g425max",    gdo: "https://example.com/gdo/g425max",    rakuten: "https://example.com/rakuten/g425max",    yahoo: "https://example.com/yahoo/g425max" },
-      pg_g425_sft:    { gp: "https://example.com/gp/g425sft",    gdo: "https://example.com/gdo/g425sft",    rakuten: "https://example.com/rakuten/g425sft",    yahoo: "https://example.com/yahoo/g425sft" },
-      pg_g425_lst:    { gp: "https://example.com/gp/g425lst",    gdo: "https://example.com/gdo/g425lst",    rakuten: "https://example.com/rakuten/g425lst",    yahoo: "https://example.com/yahoo/g425lst" },
-      pg_g400_max:    { gp: "https://example.com/gp/g400max",    gdo: "https://example.com/gdo/g400max",    rakuten: "https://example.com/rakuten/g400max",    yahoo: "https://example.com/yahoo/g400max" },
-      tm_stealth2:    { gp: "https://example.com/gp/stealth2",   gdo: "https://example.com/gdo/stealth2",   rakuten: "https://example.com/rakuten/stealth2",   yahoo: "https://example.com/yahoo/stealth2" },
-      tm_stealth2_hd: { gp: "https://example.com/gp/stealth2hd", gdo: "https://example.com/gdo/stealth2hd", rakuten: "https://example.com/rakuten/stealth2hd", yahoo: "https://example.com/yahoo/stealth2hd" },
-      tm_sim2_max:    { gp: "https://example.com/gp/sim2max",    gdo: "https://example.com/gdo/sim2max",    rakuten: "https://example.com/rakuten/sim2max",    yahoo: "https://example.com/yahoo/sim2max" },
-      tm_sim2_maxd:   { gp: "https://example.com/gp/sim2maxd",   gdo: "https://example.com/gdo/sim2maxd",   rakuten: "https://example.com/rakuten/sim2maxd",   yahoo: "https://example.com/yahoo/sim2maxd" },
-      tm_m6:          { gp: "https://example.com/gp/m6",         gdo: "https://example.com/gdo/m6",         rakuten: "https://example.com/rakuten/m6",         yahoo: "https://example.com/yahoo/m6" },
-      cw_paradym:     { gp: "https://example.com/gp/paradym",    gdo: "https://example.com/gdo/paradym",    rakuten: "https://example.com/rakuten/paradym",    yahoo: "https://example.com/yahoo/paradym" },
-      cw_paradym_x:   { gp: "https://example.com/gp/paradymx",   gdo: "https://example.com/gdo/paradymx",   rakuten: "https://example.com/rakuten/paradymx",   yahoo: "https://example.com/yahoo/paradymx" },
-      cw_rogue_stmax: { gp: "https://example.com/gp/roguestmax", gdo: "https://example.com/gdo/roguestmax", rakuten: "https://example.com/rakuten/roguestmax", yahoo: "https://example.com/yahoo/roguestmax" },
-      cw_rogue_stmaxd:{ gp: "https://example.com/gp/roguestmaxd",gdo: "https://example.com/gdo/roguestmaxd",rakuten: "https://example.com/rakuten/roguestmaxd",yahoo: "https://example.com/yahoo/roguestmaxd" },
-      cw_epic_max:    { gp: "https://example.com/gp/epicmax",    gdo: "https://example.com/gdo/epicmax",    rakuten: "https://example.com/rakuten/epicmax",    yahoo: "https://example.com/yahoo/epicmax" },
-      ti_tsr2:        { gp: "https://example.com/gp/tsr2",       gdo: "https://example.com/gdo/tsr2",       rakuten: "https://example.com/rakuten/tsr2",       yahoo: "https://example.com/yahoo/tsr2" },
-      ti_tsr3:        { gp: "https://example.com/gp/tsr3",       gdo: "https://example.com/gdo/tsr3",       rakuten: "https://example.com/rakuten/tsr3",       yahoo: "https://example.com/yahoo/tsr3" },
-      ti_tsi2:        { gp: "https://example.com/gp/tsi2",       gdo: "https://example.com/gdo/tsi2",       rakuten: "https://example.com/rakuten/tsi2",       yahoo: "https://example.com/yahoo/tsi2" },
-      dx_xxio12:      { gp: "https://example.com/gp/xxio12",     gdo: "https://example.com/gdo/xxio12",     rakuten: "https://example.com/rakuten/xxio12",     yahoo: "https://example.com/yahoo/xxio12" },
-      sr_zx5_mk2:     { gp: "https://example.com/gp/zx5mk2",     gdo: "https://example.com/gdo/zx5mk2",     rakuten: "https://example.com/rakuten/zx5mk2",     yahoo: "https://example.com/yahoo/zx5mk2" },
-      bs_b2:          { gp: "https://example.com/gp/bsb2",       gdo: "https://example.com/gdo/bsb2",       rakuten: "https://example.com/rakuten/bsb2",       yahoo: "https://example.com/yahoo/bsb2" }
-    };
+    const AFFILIATE_LINKS = {};
 
     // 2. 中古・型落ち名器 全20モデル データベース
     const PRODUCTS = [
@@ -552,7 +533,7 @@
         id: "pg_g425_max", brand: "PING", name: "G425 MAX（2020年）", type: "forgiving",
         priceRange: "約3〜4万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S / X",
         draw: false, forgiving: true, lowspin: false, budget: false,
-        summary: "中古市場で絶大な人気を誇る超寛容モデル。「とにかく曲げない」ならまず候補に入る名器。",
+        summary: "中古市場で中古市場でよく見かける寛容モデル。「とにかく曲げない」ならまず候補に入る名器。",
         pros: ["オフセンターヒットに極めて強い", "流通量が多く好みのシャフトを探しやすい", "中古でも価値が落ちにくくリセール良好"],
         cons: ["金属的な打音がやや大きめ", "つかまりに特化したモデルではない"],
         usedTip: "クラウンの塗装欠けやソール傷をチェック。純正ALTA J CB SLATEは扱いやすく人気です。"
@@ -580,7 +561,7 @@
         priceRange: "約2〜2.5万円台", loft: "9° / 10.5°", flex: "R / SR / S",
         draw: false, forgiving: true, lowspin: false, budget: true,
         summary: "発売から年数が経っても手放さないゴルファーが多い伝説級のやさしい名器。",
-        pros: ["2万円台から狙える圧倒的コスパ", "G425より打音が引き締まって好みという声も多い", "直進性の高さが抜群"],
+        pros: ["2万円台から狙える高いコスパ", "G425より打音が引き締まって好みという声も多い", "直進性の高さが抜群"],
         cons: ["年式的に状態の良い個体が減少中", "グリップ交換前提で探すと安心"],
         usedTip: "ヘッドのクラウン傷・凹みの有無を写真でしっかり確認して選びましょう。"
       },
@@ -606,7 +587,7 @@
         id: "tm_sim2_max", brand: "TaylorMade", name: "SIM2 MAX（2021年）", type: "budget",
         priceRange: "約2〜2.8万円台", loft: "9° / 10.5° / 12°", flex: "R / SR / S",
         draw: false, forgiving: true, lowspin: false, budget: true,
-        summary: "チタンフェースの名残と圧倒的なやさしさで、中古ランキング常連の鉄板モデル。",
+        summary: "チタンフェースの名残と高いやさしさで、中古ランキング常連の鉄板モデル。",
         pros: ["2万円台で買える最高クラスのバランス", "打感と打音が非常に心地よい", "流通量が多く状態の良い品を選びやすい"],
         cons: ["年式相応の擦り傷がある個体もある", "強烈なドローバイアスはない"],
         usedTip: "初心者から中級者まで「迷ったらSIM2 MAX」と言えるほどの定番名器です。"
@@ -706,7 +687,7 @@
         priceRange: "約2.5〜3.5万円台", loft: "9.5° / 10.5° / 11.5°", flex: "R2 / R / SR / S",
         draw: true, forgiving: true, lowspin: false, budget: false,
         summary: "軽く振れて高弾道＆しっかりつかまる、シニアやエンジョイ勢にも愛される定番。",
-        pros: ["圧倒的な振りやすさと軽さ", "爽快な打音と高いキャリー性能", "右へのスライスに強い"],
+        pros: ["高い振りやすさと軽さ", "爽快な打音と高いキャリー性能", "右へのスライスに強い"],
         cons: ["HS44m/s以上には軽すぎてタイミングが合いにくい", "ネイビー/レッドの色味は好み次第"],
         usedTip: "新品定価が高いため、中古で状態の良いXXIO 12を狙うのは非常に賢いです。"
       },
@@ -724,7 +705,7 @@
         priceRange: "約1.8〜2.5万円台", loft: "9.5° / 10.5°", flex: "R / SR / S",
         draw: true, forgiving: true, lowspin: false, budget: true,
         summary: "日本人ゴルファーに合わせて設計された、つかまりと高さが絶妙な隠れた名器。",
-        pros: ["1万円台後半〜2万円台前半の神コスパ", "つかまりが良くスライスに強い", "クセが少なく初めてでもすぐ馴染む"],
+        pros: ["1万円台後半〜2万円台前半の価格帯", "つかまりが良くスライスに強い", "クセが少なく初めてでもすぐ馴染む"],
         cons: ["フッカーは左のミスに注意", "中古流通はやや少なめ"],
         usedTip: "「安くて状態が良い、スライスしない国産ドライバー」を探すなら穴場モデルです。"
       }
@@ -735,7 +716,7 @@
       {
         title: "Q1. 中古ドライバーの予算はどれくらいですか？",
         options: [
-          { label: "1.5〜2万円台（とにかく安く神コスパ名器を狙いたい）", scores: { budget: 5, balance: 1 } },
+          { label: "1.5〜2万円台（とにかく安く価格帯名器を狙いたい）", scores: { budget: 5, balance: 1 } },
           { label: "2.5〜3.5万円台（状態と年式のバランス重視）", scores: { forgiving: 2, draw: 2, balance: 2 } },
           { label: "3.5〜4.5万円台（新しめの型落ちハイエンドを狙いたい）", scores: { forgiving: 2, lowspin: 2, balance: 2 } }
         ]
@@ -778,14 +759,14 @@
     const TYPE_PROFILES = {
       budget: {
         badge: "おすすめ中古タイプ",
-        title: "2万円台以下・神コスパ名器タイプ",
-        desc: "最新モデルと遜色ない飛距離・寛容性を持ちながら、1.5〜2万円台で買える歴代のヒット名器があなたにぴったりです。浮いた予算を練習やラウンドに回せます。",
+        title: "2万円台以下・価格帯名器タイプ",
+        desc: "最新モデルと遜色ない飛距離・寛容性を持ちながら、1.5〜2万円台で買える歴代のヒット名器が候補になります。浮いた予算を練習やラウンドに回せます。",
         points: ["評価が固まっており中古でもハズレを引きにくい", "グリップが硬化していたら交換（1,500円前後）すると新品同様に", "年式が少し古いためクラウン・フェース傷は写真で確認推奨"]
       },
       forgiving: {
         badge: "おすすめ中古タイプ",
         title: "高直進性・曲げない鉄板名器タイプ",
-        desc: "打点が上下左右にブレてもヘッドが暴れにくく、フェアウェイに残りやすい「超寛容モデル」が最適です。中古市場でも流通量が多く、良い個体を選びやすいです。",
+        desc: "打点が上下左右にブレてもヘッドが暴れにくく、フェアウェイに残りやすい「寛容モデル」が最適です。中古市場でも流通量が多く、良い個体を選びやすいです。",
         points: ["ティーショットのOBを減らして安定して100切り・90切りへ", "リセールバリューも高く買い替え時の損が少ない", "G425 MAXやROGUE ST MAXなど定番から選ぶと安心"]
       },
       draw: {
@@ -997,13 +978,7 @@
           <div class="pc-box cons"><h4>⚠ 注意点</h4><ul>${p.cons.map(i => `<li>${i}</li>`).join("")}</ul></div>
         </div>
         <div class="used-tip"><strong>💡 中古購入時のチェックポイント：</strong><br/>${p.usedTip}</div>
-        <div class="shop-title">各ショップで中古在庫・状態をチェック</div>
-        <div class="shop-grid">
-          <a href="${links.gp}" target="_blank" rel="nofollow noopener" class="shop-btn btn-gp">ゴルフパートナーで見る</a>
-          <a href="${links.gdo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-gdo">GDO中古で見る</a>
-          <a href="${links.rakuten}" target="_blank" rel="nofollow noopener" class="shop-btn btn-rakuten">楽天市場で見る</a>
-          <a href="${links.yahoo}" target="_blank" rel="nofollow noopener" class="shop-btn btn-yahoo">Yahoo!で見る</a>
-        </div>
+        <div class="shop-title">価格・在庫の確認について</div><p style="font-size:0.88rem; line-height:1.7;">現在、購入リンクは設置していません。掲載価格帯は目安のため、購入前にはメーカー公式サイトや各ショップで価格・在庫・付属品をご確認ください。今後アフィリエイト広告リンクを設置する場合は、この近くに「広告・PR」と明示します。</p>
       `;
       document.getElementById("product-modal").classList.add("open");
     }
