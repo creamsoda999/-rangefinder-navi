@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL9H177VK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZL9H177VK6');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.hostname && u.hostname !== location.hostname) {
+        gtag('event', 'outbound_click', { link_domain: u.hostname });
+      }
+    } catch (err) {}
+  });
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3点間距離測定は本当に必要？役立つ場面と不要な人｜クラブ沼卒業生の買い換え判断ナビ</title>

@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL9H177VK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZL9H177VK6');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.hostname && u.hostname !== location.hostname) {
+        gtag('event', 'outbound_click', { link_domain: u.hostname });
+      }
+    } catch (err) {}
+  });
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>プライバシーポリシー｜クラブ沼卒業生の買い換え判断ナビ</title>
@@ -16,7 +35,7 @@
 </style>
 </head>
 <body>
-<header><h1 style="font-size:1.3rem;margin:0;">プライバシーポリシー</h1><p style="font-size:0.85rem;opacity:0.92;">クラブ沼卒業生の買い換え判断ナビ｜最終更新：2026年12月29日</p></header>
+<header><h1 style="font-size:1.3rem;margin:0;">プライバシーポリシー</h1><p style="font-size:0.85rem;opacity:0.92;">クラブ沼卒業生の買い換え判断ナビ｜最終更新：2027年1月1日</p></header>
 <div class="container">
   <div class="card">
     <h2>運営者</h2>
@@ -24,7 +43,7 @@
     <h2>診断回答の扱い</h2>
     <p>本サイトの診断はブラウザ上で動作し、回答内容が運営者のサーバーへ送信されることはありません。</p>
     <h2>アクセス解析・広告について</h2>
-    <p>現在、本サイトではアクセス解析ツールや広告配信サービスを利用していません。今後利用を開始する場合は、本ページを更新し、利用するサービス名と目的を明示します。アフィリエイト広告リンクを設置する場合は、ページ冒頭とリンクの近くに「広告・PR」と明示します。</p>
+    <p>本サイトでは、アクセス状況の把握とコンテンツ改善のため、Googleアナリティクス（GA4）を利用しています。GoogleアナリティクスはCookieを使用して、ページの閲覧数、流入元、診断の開始・完了回数などの統計情報を収集します。診断の回答内容や点数、個人を特定できる情報は送信しません。収集された情報はGoogle社のプライバシーポリシーに基づいて管理されます。Cookieの利用を望まない場合は、ブラウザの設定でCookieを無効化できます。広告配信サービスは利用していません。アフィリエイト広告リンクを設置する場合は、ページ冒頭とリンクの近くに「広告・PR」と明示します。</p>
     <h2>外部リンクについて</h2>
     <p>本サイトから外部サイトへ移動した先での個人情報の取り扱いについては、各外部サイトのプライバシーポリシーをご確認ください。</p>
     <h2>掲載情報について</h2>
